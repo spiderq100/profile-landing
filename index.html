@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실버 AI활용전문가 - 쉽고 재미있는 AI 교육</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-light: #FFF3ED;
+            --secondary: #4ECDC4;
+            --secondary-light: #E8FAF8;
+            --accent: #FFD93D;
+            --text: #2D3436;
+            --text-light: #636E72;
+            --bg: #FEFEFE;
+            --card-bg: #FFFFFF;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 17px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--primary);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 24px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero-text h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 12px;
+            background: var(--accent);
+            opacity: 0.4;
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero-text p {
+            font-size: 20px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,53,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 20px;
+            border: 2px solid #E0E0E0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-emoji {
+            font-size: 120px;
+            display: block;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-card p {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            font-weight: 600;
+            font-size: 15px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .badge-1 {
+            top: 20px;
+            right: -10px;
+            animation-delay: 0.5s;
+        }
+
+        .badge-2 {
+            bottom: 30px;
+            left: -10px;
+            animation-delay: 1s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Stats */
+        .stats {
+            background: var(--primary-light);
+            padding: 60px 24px;
+        }
+
+        .stats-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Section Common */
+        section {
+            padding: 100px 24px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 20px;
+            color: var(--text-light);
+        }
+
+        /* Courses */
+        .courses {
+            background: var(--bg);
+        }
+
+        .courses-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 40px 32px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            border-color: var(--primary);
+        }
+
+        .course-icon {
+            font-size: 52px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .course-level {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .level-beginner {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .level-intermediate {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .level-advanced {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .course-card h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            color: var(--text-light);
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #F0F0F0;
+            font-size: 15px;
+            color: var(--text-light);
+        }
+
+        /* Curriculum */
+        .curriculum {
+            background: var(--secondary-light);
+        }
+
+        .curriculum-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .curriculum-item {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+        }
+
+        .curriculum-item:hover {
+            transform: translateX(8px);
+        }
+
+        .curriculum-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .curriculum-content h4 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .curriculum-content p {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        /* Instructor */
+        .instructor {
+            background: var(--bg);
+        }
+
+        .instructor-card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 60px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .instructor-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+        }
+
+        .instructor-info h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .instructor-info .title {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        .instructor-info p {
+            color: var(--text-light);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .instructor-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .instructor-tags span {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Reviews */
+        .reviews {
+            background: var(--primary-light);
+        }
+
+        .reviews-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .review-stars {
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .review-card blockquote {
+            font-size: 17px;
+            color: var(--text);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--secondary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .review-author-info strong {
+            display: block;
+            font-size: 16px;
+        }
+
+        .review-author-info span {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--primary), #FF8C5A);
+            text-align: center;
+            padding: 100px 24px;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 40px;
+        }
+
+        .cta .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 20px 48px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 22px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #2D3436;
+            color: rgba(255,255,255,0.7);
+            padding: 60px 24px;
+            text-align: center;
+        }
+
+        footer .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        footer h4 {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        footer p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+
+        footer .footer-links {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        footer .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer .footer-links a:hover {
+            color: white;
+        }
+
+        /* Mobile */
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-top: 120px;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 36px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .courses-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .stats-inner {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .instructor-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 24px;
+            }
+
+            .instructor-photo {
+                margin: 0 auto;
+            }
+
+            .instructor-tags {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .cta h2 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="logo">실버<span>AI</span></a>
+        <ul class="nav-links">
+            <li><a href="#courses">강의 소개</a></li>
+            <li><a href="#curriculum">커리큘럼</a></li>
+            <li><a href="#instructor">강사 소개</a></li>
+            <li><a href="#reviews">수강 후기</a></li>
+        </ul>
+        <a href="#enroll" class="nav-cta">수강 신청 →</a>
+        <button class="mobile-menu" aria-label="메뉴 열기">☰</button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>
+            AI, 어렵지 않아요!<br>
+            <span class="highlight">누구나</span> 할 수 있습니다
+        </h1>
+        <p>
+            스마트폰만 쓸 줄 알면 충분해요.<br>
+            ChatGPT부터 AI 그림 그리기까지,<br>
+            쉽고 재미있게 배워보세요! 🎉
+        </p>
+        <div class="hero-buttons">
+            <a href="#enroll" class="btn-primary">무료 체험 신청 →</a>
+            <a href="#courses" class="btn-secondary">강의 둘러보기</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-card">
+            <span class="hero-emoji">🤖</span>
+            <p>"안녕하세요! AI가 도와드릴게요"</p>
+            <div class="floating-badge badge-1">✨ 쉽고 재미있는</div>
+            <div class="floating-badge badge-2">👍 만족도 98%</div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<div class="stats">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <h3>1,200+</h3>
+            <p>수강생 수</p>
+        </div>
+        <div class="stat-item">
+            <h3>98%</h3>
+            <p>수강 만족도</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>실습 프로젝트</p>
+        </div>
+    </div>
+</div>
+
+<!-- Courses -->
+<section class="courses" id="courses">
+    <div class="section-title">
+        <h2>🎓 이런 걸 배워요</h2>
+        <p>처음이어도 괜찮아요. 단계별로 차근차근 알려드립니다</p>
+    </div>
+    <div class="courses-grid">
+        <div class="course-card">
+            <span class="course-icon">💬</span>
+            <span class="course-level level-beginner">입문</span>
+            <h3>ChatGPT 대화하기</h3>
+            <p>AI와 대화하는 법을 배워요. 궁금한 것 물어보기, 편지 쓰기, 여행 계획 짜기까지!</p>
+            <div class="course-meta">
+                <span>📅 4주 과정</span>
+                <span>👥 소수정예 10명</span>
+            </div>
+        </div>
+        <div class="course-card">
+            <span class="course-icon">🎨</span>
+            <span class="course-level level-intermediate">초급</span>
+            <h3>AI로 그림 그리기</h3>
+            <p>말로 설명하면 AI가 그림을 그려줘요. 손주 캐릭터, 풍경화, 포스터 만들기!</p>
+            <div class="course-meta">
+                <span>📅 6주 과정</span>
+                <span>👥 소수정예 8명</span>
+            </div>
+        </div>
+        <div class="course-card">
+            <span class="course-icon">📱</span>
+            <span class="course-level level-advanced">중급</span>
+            <h3>AI 활용 실전</h3>
+            <p>일상에서 AI를 활용하는 방법! 건강관리, 번역, 음성인식, 사진 편집까지</p>
+            <div class="course-meta">
+                <span>📅 8주 과정</span>
+                <span>👥 소수정예 8명</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Curriculum -->
+<section class="curriculum" id="curriculum">
+    <div class="section-title">
+        <h2>📚 커리큘럼 미리보기</h2>
+        <p>입문반 기준 4주 과정이에요</p>
+    </div>
+    <div class="curriculum-list">
+        <div class="curriculum-item">
+            <div class="curriculum-number">1</div>
+            <div class="curriculum-content">
+                <h4>AI가 뭐예요? 쉽게 알아보기</h4>
+                <p>AI 개념을 일상 예시로 쉽게 이해하고, ChatGPT 가입하기</p>
+            </div>
+        </div>
+        <div class="curriculum-item">
+            <div class="curriculum-number">2</div>
+            <div class="curriculum-content">
+                <h4>AI에게 질문하는 법 배우기</h4>
+                <p>좋은 질문을 하면 좋은 답이 나와요! 프롬프트 작성 연습</p>
+            </div>
+        </div>
+        <div class="curriculum-item">
+            <div class="curriculum-number">3</div>
+            <div class="curriculum-content">
+                <h4>생활에서 AI 활용하기</h4>
+                <p>요리 레시피, 건강 정보, 여행 계획, 편지 쓰기 실습</p>
+            </div>
+        </div>
+        <div class="curriculum-item">
+            <div class="curriculum-number">4</div>
+            <div class="curriculum-content">
+                <h4>AI 작품 만들기 & 발표</h4>
+                <p>배운 것을 활용해 나만의 작품을 만들고 친구들과 공유해요</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Instructor -->
+<section class="instructor" id="instructor">
+    <div class="section-title">
+        <h2>👨‍🏫 강사 소개</h2>
+        <p>따뜻하게 가르쳐주는 선생님이에요</p>
+    </div>
+    <div class="instructor-card">
+        <div class="instructor-photo">👨‍💻</div>
+        <div class="instructor-info">
+            <h3>김AI 강사</h3>
+            <p class="title">AI활용전문가 | 시니어 교육 전문</p>
+            <p>
+                "어르신들이 AI를 통해 새로운 세상을 경험하시는 모습을 볼 때 
+                가장 보람을 느낍니다. 천천히, 반복해서, 즐겁게 가르쳐드립니다."
+            </p>
+            <div class="instructor-tags">
+                <span>🏆 AI활용전문가 자격</span>
+                <span>📖 5년 교육 경력</span>
+                <span>❤️ 시니어 전문</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews" id="reviews">
+    <div class="section-title">
+        <h2>💬 수강생 후기</h2>
+        <p>실제 수강하신 분들의 생생한 이야기</p>
+    </div>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>
+                "손주한테 ChatGPT로 동화책 만들어줬더니 
+                할머니 최고라고 하더라고요! 너무 뿌듯해요 😊"
+            </blockquote>
+            <div class="review-author">
+                <div class="review-avatar">👵</div>
+                <div class="review-author-info">
+                    <strong>김영숙님</strong>
+                    <span>68세 · 입문반 수강</span>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>
+                "AI로 그림 그리는 게 이렇게 재미있을 줄 몰랐어요. 
+                매일 새로운 작품을 만들고 있답니다!"
+            </blockquote>
+            <div class="review-author">
+                <div class="review-avatar">👴</div>
+                <div class="review-author-info">
+                    <strong>박정호님</strong>
+                    <span>72세 · 초급반 수강</span>
+                </div>
+            </div>
+        </div>
+        <div class="review-card">
+            <div class="review-stars">⭐⭐⭐⭐⭐</div>
+            <blockquote>
+                "컴퓨터도 잘 못 하는데 할 수 있을까 걱정했는데, 
+                선생님이 너무 친절하게 알려주셔서 금방 배웠어요!"
+            </blockquote>
+            <div class="review-author">
+                <div class="review-avatar">👵</div>
+                <div class="review-author-info">
+                    <strong>이순자님</strong>
+                    <span>65세 · 입문반 수강</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="enroll">
+    <h2>지금 시작하면, 다음 달엔<br>AI 전문가! 🚀</h2>
+    <p>첫 수업은 무료예요. 부담 없이 체험해보세요.</p>
+    <a href="tel:010-1234-5678" class="btn-white">📞 전화로 신청하기</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <h4>실버AI 교육센터</h4>
+        <p>📍 서울시 강남구 AI로 123, 4층</p>
+        <p>📞 010-1234-5678</p>
+        <p>✉️ hello@silver-ai.kr</p>
+        <div class="footer-links">
+            <a href="#">이용약관</a>
+            <a href="#">개인정보처리방침</a>
+            <a href="#">카카오톡 문의</a>
+        </div>
+        <p style="margin-top: 24px; font-size: 14px; opacity: 0.6;">
+            © 2025 실버AI교육센터. All rights reserved.
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
